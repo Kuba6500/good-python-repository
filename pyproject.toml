@@ -29,7 +29,8 @@ max-line-length = 88
 
 [tool.pylint.messages_control]
 disable = [
-    "too-few-public-methods",
+    "missing-module-docstring",
+    "missing-function-docstring",
 ]
 
 [tool.pylint.reports]
