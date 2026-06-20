@@ -1,0 +1,43 @@
+[project]
+name = "good-python-repository"
+version = "1.0.0"
+description = "Prosty program CLI przygotowany w ramach ćwiczenia z organizacji repozytorium."
+requires-python = ">=3.12"
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+    | \.venv
+    | __pycache__
+    | \.pytest_cache
+    | \.pylint.d
+)/
+'''
+
+[tool.pylint.main]
+py-version = "3.12"
+ignore-paths = [
+    "^\\.venv/.*$",
+]
+
+[tool.pylint.format]
+max-line-length = 88
+
+[tool.pylint.messages_control]
+disable = [
+    "too-few-public-methods",
+]
+
+[tool.pylint.reports]
+reports = false
+score = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v"

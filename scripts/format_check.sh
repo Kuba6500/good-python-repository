@@ -2,10 +2,10 @@
 
 set -euo pipefail
 
-if [ ! -x ".venv/bin/black" ]; then
-    echo "Brak środowiska .venv."
-    echo "Uruchom najpierw: bash scripts/create_venv.sh"
-    exit 1
+if [ -f ".venv/Scripts/python.exe" ]; then
+    PYTHON=".venv/Scripts/python.exe"
+else
+    PYTHON=".venv/bin/python"
 fi
 
-.venv/bin/black --check app tests
+"$PYTHON" -m black --check app tests
